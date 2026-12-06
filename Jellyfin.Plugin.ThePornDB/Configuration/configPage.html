@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ThePornDB</title>
+</head>
+<body>
+    <div id="ThePornDBConfigurationPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-button">
+        <div data-role="content">
+            <div class="content-primary">
+                <h1>ThePornDB</h1>
+                <form id="ThePornDBConfigForm">
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="MetadataAPIToken">Token</label>
+                        <input id="MetadataAPIToken" name="MetadataAPIToken" type="password" is="emby-input" />
+                    </div>
+                    <div class="checkboxContainer checkboxContainer-withDescripton">
+                        <label class="emby-checkbox-label">
+                            <input id="UseFilePath" name="UseFilePath" type="checkbox" is="emby-checkbox" />
+                            <span>Use FilePath for matching</span>
+                        </label>
+                    </div>
+                    <div class="checkboxContainer checkboxContainer-withDescripton">
+                        <label class="emby-checkbox-label">
+                            <input id="UseOSHash" name="UseOSHash" type="checkbox" is="emby-checkbox" />
+                            <span>Use OpenSubtitlesHash for matching</span>
+                        </label>
+                    </div>
+                    <div class="selectContainer">
+                        <label class="selectLabel" for="OrderStyle">Order Style</label>
+                        <select is="emby-select" id="OrderStyle" name="OrderStyle" class="emby-select-withcolor emby-select">
+                            <option value="Default">Default</option>
+                            <option value="DistanceByTitle">DistanceByTitle</option>
+                        </select>
+                    </div>
+                    <div class="selectContainer">
+                        <label class="selectLabel" for="TagStyle">Tag Style</label>
+                        <select is="emby-select" id="TagStyle" name="TagStyle" class="emby-select-withcolor emby-select">
+                            <option value="Genre">Genre</option>
+                            <option value="Tag">Tag</option>
+                            <option value="Disabled">Disabled</option>
+                        </select>
+                    </div>
+                    <div class="checkboxContainer checkboxContainer-withDescripton">
+                        <label class="emby-checkbox-label">
+                            <input id="AddCollectionOnSite" name="AddCollectionOnSite" type="checkbox" is="emby-checkbox" />
+                            <span>Add Collection on Site</span>
+                        </label>
+                    </div>
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="CollectionMinSize">CollectionMinSize</label>
+                        <input id="CollectionMinSize" name="CollectionMinSize" type="number" is="emby-input" min="0" />
+                    </div>
+                    <div class="checkboxContainer checkboxContainer-withDescripton">
+                        <label class="emby-checkbox-label">
+                            <input id="AddCollectionToCollections" name="AddCollectionToCollections" type="checkbox" is="emby-checkbox" />
+                            <span>Add Collection to Collections</span>
+                        </label>
+                    </div>
+                    <div class="selectContainer">
+                        <label class="selectLabel" for="CollectionType">Collection Type</label>
+                        <select is="emby-select" id="CollectionType" name="CollectionType" class="emby-select-withcolor emby-select">
+                            <option value="All">All</option>
+                            <option value="Scene">Scene</option>
+                            <option value="Movie">Movie</option>
+                            <option value="JAV">JAV</option>
+                        </select>
+                    </div>
+                    <div class="selectContainer">
+                        <label class="selectLabel" for="StudioStyle">Studio Style</label>
+                        <select is="emby-select" id="StudioStyle" name="StudioStyle" class="emby-select-withcolor emby-select">
+                            <option value="Site">Site</option>
+                            <option value="Parent">Parent</option>
+                            <option value="Network">Network</option>
+                            <option value="All">All</option>
+                        </select>
+                    </div>
+                    <div class="checkboxContainer checkboxContainer-withDescripton">
+                        <label class="emby-checkbox-label">
+                            <input id="UseCustomTitle" name="UseCustomTitle" type="checkbox" is="emby-checkbox" />
+                            <span>Use Custom Title Format</span>
+                        </label>
+                    </div>
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="CustomTitle">Custom Title Format</label>
+                        <input id="CustomTitle" name="CustomTitle" type="text" is="emby-input" />
+                    </div>
+                    <div class="checkboxContainer checkboxContainer-withDescripton">
+                        <label class="emby-checkbox-label">
+                            <input id="UseUnmatchedTag" name="UseUnmatchedTag" type="checkbox" is="emby-checkbox" />
+                            <span>Use Unmatched Tag</span>
+                        </label>
+                    </div>
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="UnmatchedTag">Unmatched Tag</label>
+                        <input id="UnmatchedTag" name="UnmatchedTag" type="text" is="emby-input" />
+                    </div>
+                    <div class="checkboxContainer checkboxContainer-withDescripton">
+                        <label class="emby-checkbox-label">
+                            <input id="DisableMediaAutoIdentify" name="DisableMediaAutoIdentify" type="checkbox" is="emby-checkbox" />
+                            <span>Disable Media Auto Identify</span>
+                        </label>
+                    </div>
+                    <div class="checkboxContainer checkboxContainer-withDescripton">
+                        <label class="emby-checkbox-label">
+                            <input id="DisableActorsAutoIdentify" name="DisableActorsAutoIdentify" type="checkbox" is="emby-checkbox" />
+                            <span>Disable Actors Auto Identify</span>
+                        </label>
+                    </div>
+                    <div class="checkboxContainer checkboxContainer-withDescripton">
+                        <label class="emby-checkbox-label">
+                            <input id="DisableMaleActors" name="DisableMaleActors" type="checkbox" is="emby-checkbox" />
+                            <span>Disable Male Actors</span>
+                        </label>
+                    </div>
+                    <div class="checkboxContainer checkboxContainer-withDescripton">
+                        <label class="emby-checkbox-label">
+                            <input id="DisableActors" name="DisableActors" type="checkbox" is="emby-checkbox" />
+                            <span>Disable Actors Saving to Metadata</span>
+                        </label>
+                    </div>
+                    <div class="checkboxContainer checkboxContainer-withDescripton">
+                        <label class="emby-checkbox-label">
+                            <input id="DisableDirectors" name="DisableDirectors" type="checkbox" is="emby-checkbox" />
+                            <span>Disable Directors Saving to Metadata</span>
+                        </label>
+                    </div>
+                    <div class="checkboxContainer checkboxContainer-withDescripton">
+                        <label class="emby-checkbox-label">
+                            <input id="DisableGenres" name="DisableGenres" type="checkbox" is="emby-checkbox" />
+                            <span>Disable Genres Saving to Metadata</span>
+                        </label>
+                    </div>
+                    <div class="selectContainer">
+                        <label class="selectLabel" for="ScenesImage">Scenes Image Option</label>
+                        <select is="emby-select" id="ScenesImage" name="ScenesImage" class="emby-select-withcolor emby-select">
+                            <option value="Poster">Poster</option>
+                            <option value="Background">Background</option>
+                        </select>
+                    </div>
+                    <div class="checkboxContainer checkboxContainer-withDescripton">
+                        <label class="emby-checkbox-label">
+                            <input id="AddDisambiguation" name="AddDisambiguation" type="checkbox" is="emby-checkbox" />
+                            <span>Add Disambiguation to Performer Name</span>
+                        </label>
+                    </div>
+                    <div class="selectContainer">
+                        <label class="selectLabel" for="ActorsRole">Actors Role Option</label>
+                        <select is="emby-select" id="ActorsRole" name="ActorsRole" class="emby-select-withcolor emby-select">
+                            <option value="None">None</option>
+                            <option value="Gender">Gender</option>
+                            <option value="NameByScene">Name from Scene</option>
+                        </select>
+                    </div>
+                    <div class="selectContainer">
+                        <label class="selectLabel" for="ActorsImage">Actors Image Option</label>
+                        <select is="emby-select" id="ActorsImage" name="ActorsImage" class="emby-select-withcolor emby-select">
+                            <option value="Poster">Poster</option>
+                            <option value="Face">Face</option>
+                        </select>
+                    </div>
+                    <div class="selectContainer">
+                        <label class="selectLabel" for="ActorsOverview">Actors Overview Option</label>
+                        <select is="emby-select" id="ActorsOverview" name="ActorsOverview" class="emby-select-withcolor emby-select">
+                            <option value="None">None</option>
+                            <option value="Default">Default</option>
+                            <option value="CustomExtras">Custom Extras</option>
+                        </select>
+                    </div>
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="ActorsOverviewFormat">Actor Custom Format</label>
+                        <textarea is="emby-textarea" id="ActorsOverviewFormat" class="textarea-mono emby-textarea" rows="9" style="overflow-y: hidden; height: 90px; width: 100%;">
+                        </textarea>
+                    </div>
+                    <button is="emby-button" type="submit" class="raised button-submit block emby-button">
+                        <span>Save</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+        <script type="text/javascript">
+            var ThePornDBConfig = {
+                pluginUniqueId: 'fb7580cf-576d-4991-8e56-0b4520c111d3'
+            };
+
+            $('#ThePornDBConfigurationPage').on('pageshow', function () {
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(ThePornDBConfig.pluginUniqueId).then(function (config) {
+                    $('#MetadataAPIToken').val(config.MetadataAPIToken).change();
+                    $('#UseFilePath').prop('checked', config.UseFilePath);
+                    $('#UseOSHash').prop('checked', config.UseOSHash);
+                    $('#OrderStyle').val(config.OrderStyle).change();
+                    $('#TagStyle').val(config.TagStyle).change();
+                    $('#AddCollectionOnSite').prop('checked', config.AddCollectionOnSite);
+                    $('#CollectionMinSize').val(config.CollectionMinSize).change();
+                    $('#AddCollectionToCollections').prop('checked', config.AddCollectionToCollections);
+                    $('#CollectionType').val(config.CollectionType).change();
+                    $('#StudioStyle').val(config.StudioStyle).change();
+                    $('#UseCustomTitle').prop('checked', config.UseCustomTitle);
+                    $('#CustomTitle').val(config.CustomTitle).change();
+                    $('#UseUnmatchedTag').prop('checked', config.UseUnmatchedTag);
+                    $('#UnmatchedTag').val(config.UnmatchedTag).change();
+                    $('#DisableMediaAutoIdentify').prop('checked', config.DisableMediaAutoIdentify)
+                    $('#DisableActorsAutoIdentify').prop('checked', config.DisableActorsAutoIdentify);
+                    $('#DisableMaleActors').prop('checked', config.DisableMaleActors);
+                    $('#DisableActors').prop('checked', config.DisableActors);
+                    $('#DisableDirectors').prop('checked', config.DisableDirectors);
+                    $('#DisableGenres').prop('checked', config.DisableActors);
+                    $('#ScenesImage').val(config.ScenesImage).change();
+                    $('#AddDisambiguation').prop('checked', config.AddDisambiguation);
+                    $('#ActorsRole').val(config.ActorsRole).change();
+                    $('#ActorsImage').val(config.ActorsImage).change();
+                    $('#ActorsOverview').val(config.ActorsOverview).change();
+                    $('#ActorsOverviewFormat').val(config.ActorsOverviewFormat).change();
+                    Dashboard.hideLoadingMsg();
+                });
+            });
+
+            $('#ThePornDBConfigForm').on('submit', function () {
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(ThePornDBConfig.pluginUniqueId).then(function (config) {
+                    config.MetadataAPIToken = $('#MetadataAPIToken').val();
+                    config.UseFilePath = $('#UseFilePath').prop('checked');
+                    config.UseOSHash = $('#UseOSHash').prop('checked');
+                    config.OrderStyle = $('#OrderStyle').val();
+                    config.TagStyle = $('#TagStyle').val();
+                    config.AddCollectionOnSite = $('#AddCollectionOnSite').prop('checked');
+                    config.CollectionMinSize = $('#CollectionMinSize').val();
+                    config.AddCollectionToCollections = $('#AddCollectionToCollections').prop('checked');
+                    config.CollectionType = $('#CollectionType').val();
+                    config.StudioStyle = $('#StudioStyle').val();
+                    config.UseCustomTitle = $('#UseCustomTitle').prop('checked');
+                    config.CustomTitle = $('#CustomTitle').val();
+                    config.UseUnmatchedTag = $('#UseUnmatchedTag').prop('checked');
+                    config.UnmatchedTag = $('#UnmatchedTag').val();
+                    config.DisableMediaAutoIdentify = $('#DisableMediaAutoIdentify').prop('checked');
+                    config.DisableActorsAutoIdentify = $('#DisableActorsAutoIdentify').prop('checked');
+                    config.DisableMaleActors = $('#DisableMaleActors').prop('checked');
+                    config.DisableActors = $('#DisableActors').prop('checked');
+                    config.DisableDirectors = $('#DisableDirectors').prop('checked');
+                    config.DisableGenres = $('#DisableGenres').prop('checked');
+                    config.ScenesImage = $('#ScenesImage').val();
+                    config.AddDisambiguation = $('#AddDisambiguation').prop('checked');
+                    config.ActorsRole = $('#ActorsRole').val();
+                    config.ActorsImage = $('#ActorsImage').val();
+                    config.ActorsOverview = $('#ActorsOverview').val();
+                    config.ActorsOverviewFormat = $('#ActorsOverviewFormat').val()
+                    ApiClient.updatePluginConfiguration(ThePornDBConfig.pluginUniqueId, config).then(function (result) {
+                        Dashboard.processPluginConfigurationUpdateResult(result);
+                    });
+                });
+                return false;
+            });
+        </script>
+    </div>
+        <!-- ===== 中文界面 + OpenAI 翻译设置（自定义补丁，勿删） ===== -->
+        <script type="text/javascript">
+            (function () {
+                'use strict';
+
+                var LABELS = {
+                    MetadataAPIToken: 'API Token（ThePornDB 站点令牌）',
+                    UseFilePath: '用文件路径参与匹配',
+                    UseOSHash: '用 OpenSubtitlesHash 参与匹配',
+                    OrderStyle: '搜索结果排序方式',
+                    TagStyle: '标签写入方式',
+                    AddCollectionOnSite: '抓取时在站点上创建合集',
+                    CollectionMinSize: '合集最小条目数',
+                    AddCollectionToCollections: '把合集也加入合集列表',
+                    CollectionType: '合集类型',
+                    StudioStyle: '片商样式',
+                    UseCustomTitle: '启用自定义标题格式',
+                    CustomTitle: '自定义标题格式',
+                    UseUnmatchedTag: '未匹配时打标签',
+                    UnmatchedTag: '未匹配标签名',
+                    DisableMediaAutoIdentify: '禁用媒体自动识别',
+                    DisableActorsAutoIdentify: '禁用演员自动识别',
+                    DisableMaleActors: '不保存男演员',
+                    DisableActors: '不保存演员到元数据',
+                    DisableDirectors: '不保存导演到元数据',
+                    DisableGenres: '不保存类型到元数据',
+                    ScenesImage: '场景图片类型',
+                    AddDisambiguation: '演员名加消歧后缀',
+                    ActorsRole: '演员角色处理',
+                    ActorsImage: '演员图片类型',
+                    ActorsOverview: '演员简介样式',
+                    ActorsOverviewFormat: '演员自定义简介格式'
+                };
+
+                var OPTIONS = {
+                    OrderStyle: { Default: '默认', DistanceByTitle: '按标题相似度' },
+                    TagStyle: { Genre: '写入类型(Genre)', Tag: '写入标签(Tag)', Disabled: '不写入' },
+                    CollectionType: { All: '全部', Scene: '场景(Scene)', Movie: '电影(Movie)', JAV: 'JAV' },
+                    StudioStyle: { Site: '站点', Parent: '父站点', Network: '网络', All: '全部' },
+                    ScenesImage: { Poster: '竖版海报', Background: '横版背景图' },
+                    ActorsRole: { None: '不处理', Gender: '按性别', NameByScene: '用场景中的名字' },
+                    ActorsImage: { Poster: '海报', Face: '脸部' },
+                    ActorsOverview: { None: '不生成', Default: '默认', CustomExtras: '自定义附加信息' }
+                };
+
+                function localize() {
+                    for (var id in LABELS) {
+                        if (!LABELS.hasOwnProperty(id)) { continue; }
+                        var $el = $('#' + id);
+                        if (!$el.length) { continue; }
+                        var isCheckbox = $el.attr('type') === 'checkbox';
+                        if (isCheckbox) {
+                            var span = $el.closest('label').find('span');
+                            if (span.length) { span.text(LABELS[id]); }
+                        } else {
+                            var lab = $('label[for="' + id + '"]');
+                            if (lab.length) { lab.text(LABELS[id]); }
+                        }
+                    }
+
+                    for (var sid in OPTIONS) {
+                        if (!OPTIONS.hasOwnProperty(sid)) { continue; }
+                        var map = OPTIONS[sid];
+                        $('#' + sid + ' option').each(function () {
+                            var v = $(this).attr('value');
+                            if (map.hasOwnProperty(v)) { $(this).text(map[v]); }
+                        });
+                    }
+                }
+
+                var SECTION = ''
+                    + '<div class="inputContainer" style="margin-top:1.5em">'
+                    + '<h2 style="font-size:1.1em;margin:0 0 .3em">OpenAI 翻译（抓取时自动翻成简体中文）</h2>'
+                    + '<div class="fieldDescription">只处理抓回来的原文不是中文的标题/简介；调用失败时保留原文，不影响刮削。</div>'
+                    + '</div>'
+                    + '<div class="checkboxContainer">'
+                    + '<label class="emby-checkbox-label">'
+                    + '<input id="tpdbTranslateEnabled" type="checkbox" is="emby-checkbox" />'
+                    + '<span>启用翻译</span></label></div>'
+                    + '<div class="inputContainer">'
+                    + '<label class="inputLabel inputLabelUnfocused" for="tpdbOpenAIBaseUrl">接口地址</label>'
+                    + '<input id="tpdbOpenAIBaseUrl" type="text" is="emby-input" placeholder="https://api.openai.com/v1" />'
+                    + '<div class="fieldDescription">OpenAI 兼容接口，填到 /v1 为止；中转站地址也填这里。</div></div>'
+                    + '<div class="inputContainer">'
+                    + '<label class="inputLabel inputLabelUnfocused" for="tpdbOpenAIApiKey">API Key</label>'
+                    + '<input id="tpdbOpenAIApiKey" type="password" is="emby-input" /></div>'
+                    + '<div class="inputContainer">'
+                    + '<label class="inputLabel inputLabelUnfocused" for="tpdbOpenAIModel">模型</label>'
+                    + '<input id="tpdbOpenAIModel" type="text" is="emby-input" placeholder="gpt-4o-mini" />'
+                    + '<div class="fieldDescription">建议用便宜的模型，例如 gpt-4o-mini、gpt-4.1-mini。</div></div>'
+                    + '<div class="checkboxContainer">'
+                    + '<label class="emby-checkbox-label">'
+                    + '<input id="tpdbTranslateTitle" type="checkbox" is="emby-checkbox" />'
+                    + '<span>翻译标题</span></label></div>'
+                    + '<div class="checkboxContainer">'
+                    + '<label class="emby-checkbox-label">'
+                    + '<input id="tpdbTranslateOverview" type="checkbox" is="emby-checkbox" />'
+                    + '<span>翻译简介</span></label></div>'
+                    + '<div class="checkboxContainer">'
+                    + '<label class="emby-checkbox-label">'
+                    + '<input id="tpdbTranslateSkipIfChinese" type="checkbox" is="emby-checkbox" />'
+                    + '<span>原文已是中文就跳过（省钱）</span></label></div>';
+
+                function pid() {
+                    return (window.ThePornDBConfig || {}).pluginUniqueId;
+                }
+
+                function bindFields() {
+                    if (!pid() || $('#tpdbTranslateEnabled').length) { return; }
+
+                    var form = $('#ThePornDBConfigForm');
+                    if (!form.length) { return; }
+                    form.append(SECTION);
+                    localize();
+
+                    ApiClient.getPluginConfiguration(pid()).then(function (config) {
+                        $('#tpdbTranslateEnabled').prop('checked', config.TranslateEnabled !== false || config.TranslateEnabled === true);
+                        $('#tpdbTranslateEnabled').prop('checked', config.TranslateEnabled === true);
+                        $('#tpdbOpenAIBaseUrl').val(config.OpenAIBaseUrl || 'https://api.openai.com/v1');
+                        $('#tpdbOpenAIApiKey').val(config.OpenAIApiKey || '');
+                        $('#tpdbOpenAIModel').val(config.OpenAIModel || 'gpt-4o-mini');
+                        $('#tpdbTranslateTitle').prop('checked', config.TranslateTitle !== false);
+                        $('#tpdbTranslateOverview').prop('checked', config.TranslateOverview !== false);
+                        $('#tpdbTranslateSkipIfChinese').prop('checked', config.TranslateSkipIfChinese !== false);
+                    });
+
+                    // 页面自己的保存流程会重建 config，这里把我们的字段补进去
+                    if (!ApiClient.__tpdbPatched) {
+                        var orig = ApiClient.updatePluginConfiguration;
+                        ApiClient.updatePluginConfiguration = function (id, config) {
+                            if (id === pid() && config) {
+                                config.TranslateEnabled = $('#tpdbTranslateEnabled').prop('checked');
+                                config.OpenAIBaseUrl = $('#tpdbOpenAIBaseUrl').val();
+                                config.OpenAIApiKey = $('#tpdbOpenAIApiKey').val();
+                                config.OpenAIModel = $('#tpdbOpenAIModel').val();
+                                config.TranslateTitle = $('#tpdbTranslateTitle').prop('checked');
+                                config.TranslateOverview = $('#tpdbTranslateOverview').prop('checked');
+                                config.TranslateSkipIfChinese = $('#tpdbTranslateSkipIfChinese').prop('checked');
+                            }
+                            return orig.apply(ApiClient, arguments);
+                        };
+                        ApiClient.__tpdbPatched = true;
+                    }
+                }
+
+                $(document).ready(function () {
+                    localize();
+                    setTimeout(bindFields, 300);
+                    setTimeout(bindFields, 1200);
+                });
+            })();
+        </script>
+</body>
+</html>
