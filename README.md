@@ -1,4 +1,4 @@
-# ThePornDB for Emby
+﻿# ThePornDB for Emby
 
 把 [ThePornDB](https://theporndb.net) 接进 Emby，作为欧美影片的元数据与图片提供方。
 
@@ -53,6 +53,14 @@
 `PluginScrapeTranslate` 控制是否在刮削阶段就翻译。如果你另有回写服务统一翻译，把它设为 `false`，避免同一段文字翻两遍。
 
 翻译失败不影响刮削本身，会保留原文。
+
+### 专业术语对照
+
+翻译简介时会套用一份内置的「英文 → 中文」专业术语表（85 条），让同类说法在整库统一，例如 `deep throat`→深喉、`creampie`→内射、`discipline`→调教、`rimming`→舔肛。
+
+术语表只作译法参照：`top`、`bottom`、`side`、`shame`、`collar`、`leash`、`grinding`、`shaving`、`training`、`domination`、`submission`、`pleasure`、`impact`、`play` 这些英语常用词会先判断上下文——`top studio`（顶尖片商）、`the bottom line`（底线）、`side note`（旁注）这类普通用法照常意译，不会被硬套成「攻 / 受 / 非插入式偏好者」。表里没有的术语按通顺中文自然翻，不猜。
+
+设置页有开关「翻译时套用专业术语对照」（默认开），不需要时关掉即可；术语表硬编码在 `Helpers/OpenAITranslate.cs`（StashDB 在 `Translate.cs`），想改直接改源码重新编译。
 
 ## 和 StashDB 插件一起用
 

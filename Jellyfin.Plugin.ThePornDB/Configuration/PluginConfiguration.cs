@@ -1,3 +1,5 @@
+﻿using System.ComponentModel;
+
 #if __EMBY__
 using Emby.Web.GenericEdit;
 #else
@@ -134,6 +136,10 @@ namespace ThePornDB.Configuration
         public bool TranslateOverview { get; set; }
 
         public bool TranslateSkipIfChinese { get; set; }
+
+        [DisplayName("翻译时套用专业术语对照")]
+        [Description("翻译简介时按内置的专业术语表统一译法（如 deep throat→深喉、creampie→内射）。关闭则只做普通翻译。")]
+        public bool TranslateGlossary { get; set; } = true;
 
         public bool UseFilePath { get; set; }
 

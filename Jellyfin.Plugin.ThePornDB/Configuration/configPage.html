@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
 <head>
     <title>ThePornDB</title>
@@ -353,7 +353,13 @@
                     + '<div class="checkboxContainer">'
                     + '<label class="emby-checkbox-label">'
                     + '<input id="tpdbTranslateSkipIfChinese" type="checkbox" is="emby-checkbox" />'
-                    + '<span>原文已是中文就跳过（省钱）</span></label></div>';
+                    + '<span>原文已是中文就跳过（省钱）</span></label></div>'
+                    + '<div class="checkboxContainer">'
+                    + '<label class="emby-checkbox-label">'
+                    + '<input id="tpdbTranslateGlossary" type="checkbox" is="emby-checkbox" />'
+                    + '<span>翻译时套用专业术语对照</span></label>'
+                    + '<div class="fieldDescription">按内置的 85 条术语表统一译法（如 deep throat→深喉、creampie→内射、discipline→调教）；'
+                    + 'top studio、the bottom line 这类普通用法仍按原意翻译。</div></div>';
 
                 function pid() {
                     return (window.ThePornDBConfig || {}).pluginUniqueId;
@@ -376,6 +382,7 @@
                         $('#tpdbTranslateTitle').prop('checked', config.TranslateTitle !== false);
                         $('#tpdbTranslateOverview').prop('checked', config.TranslateOverview !== false);
                         $('#tpdbTranslateSkipIfChinese').prop('checked', config.TranslateSkipIfChinese !== false);
+                        $('#tpdbTranslateGlossary').prop('checked', config.TranslateGlossary !== false);
                     });
 
                     // 页面自己的保存流程会重建 config，这里把我们的字段补进去
@@ -390,6 +397,7 @@
                                 config.TranslateTitle = $('#tpdbTranslateTitle').prop('checked');
                                 config.TranslateOverview = $('#tpdbTranslateOverview').prop('checked');
                                 config.TranslateSkipIfChinese = $('#tpdbTranslateSkipIfChinese').prop('checked');
+                                config.TranslateGlossary = $('#tpdbTranslateGlossary').prop('checked');
                             }
                             return orig.apply(ApiClient, arguments);
                         };
