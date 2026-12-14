@@ -54,14 +54,6 @@
 
 翻译失败不影响刮削本身，会保留原文。
 
-### 专业术语对照
-
-翻译简介时会套用一份内置的「英文 → 中文」专业术语表（85 条），让同类说法在整库统一，例如 `deep throat`→深喉、`creampie`→内射、`discipline`→调教、`rimming`→舔肛。
-
-术语表只作译法参照：`top`、`bottom`、`side`、`shame`、`collar`、`leash`、`grinding`、`shaving`、`training`、`domination`、`submission`、`pleasure`、`impact`、`play` 这些英语常用词会先判断上下文——`top studio`（顶尖片商）、`the bottom line`（底线）、`side note`（旁注）这类普通用法照常意译，不会被硬套成「攻 / 受 / 非插入式偏好者」。表里没有的术语按通顺中文自然翻，不猜。
-
-设置页有开关「翻译时套用专业术语对照」（默认开），不需要时关掉即可；术语表硬编码在 `Helpers/OpenAITranslate.cs`（StashDB 在 `Translate.cs`），想改直接改源码重新编译。
-
 ## 和 StashDB 插件一起用
 
 ThePornDB 与 [StashDB 插件](https://github.com/smilejoker365/stashdb.emby.plugin) 都能提供欧美场景的元数据。**两者同时启用时，Emby 对一部影片只会采用一个提供方的结果**，不会把两边的字段合并。
