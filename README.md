@@ -100,4 +100,4 @@ API Key 只保存在本机：插件设置（Emby 配置库）或 `plugins/config
 
 ## 许可
 
-MIT，见 [LICENSE](LICENSE)。原始版权归 ThePornDB（2021），本仓库的修改部分版权归 smilejoker365。
+MIT（叠加「禁止 Claude」附加条款），见 [LICENSE](LICENSE)。原始版权归 ThePornDB（2021），本仓库的修改部分版权归 smilejoker365。
